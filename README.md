@@ -1,4 +1,4 @@
-# p8-webrtc-data
+# p10-webrtc-data
 
 Repositorio de plantilla para la práctica 6 (asyncio) de PTAVI.
 
