@@ -1,0 +1,21 @@
+v=0
+o=- 3940602279 3940602279 IN IP4 0.0.0.0
+s=-
+t=0 0
+a=group:BUNDLE 0
+a=msid-semantic:WMS *
+m=application 50871 DTLS/SCTP 5000
+c=IN IP4 212.128.255.29
+a=mid:0
+a=sctpmap:5000 webrtc-datachannel 65535
+a=max-message-size:65536
+a=candidate:92637efbc6f19b78b193d0cef954c870 1 udp 2130706431 212.128.255.29 50871 typ host
+a=candidate:580b5f32035da7f14a30ea7a8d826c67 1 udp 2130706431 172.17.0.1 52976 typ host
+a=candidate:3c6ab02fd7039d13c9f475832c9374cd 1 udp 1694498815 212.128.255.29 50871 typ srflx raddr 212.128.255.29 rport 50871
+a=candidate:0ad8db753210ce9554cf251a9e51e792 1 udp 1694498815 212.128.255.29 52976 typ srflx raddr 172.17.0.1 rport 52976
+a=end-of-candidates
+a=ice-ufrag:bG26
+a=ice-pwd:poySPrTHKZ5DnbPMMma2Mu
+a=fingerprint:sha-256 AB:E1:FB:7F:E5:75:FE:6B:6B:DB:5A:26:E2:72:33:71:AE:F2:66:4D:65:34:ED:DD:EE:78:73:2A:60:FA:FC:94
+a=setup:active
+

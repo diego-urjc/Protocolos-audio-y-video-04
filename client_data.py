@@ -1,6 +1,7 @@
 import asyncio
 import time
 
+
 from aiortc import RTCIceCandidate, RTCPeerConnection, RTCSessionDescription
 from aiortc.contrib.signaling import BYE, CopyAndPasteSignaling
 
@@ -11,18 +12,19 @@ async def consume_signaling(pc, signaling):
 
         if isinstance(obj, RTCSessionDescription):
             await pc.setRemoteDescription(obj)
-
+            # quiero hacer print de el documento sdp que envia el cliente al servidor
+            print(obj.sdp)
             if obj.type == "offer":
                 # send answer
                 await pc.setLocalDescription(await pc.createAnswer())
                 await signaling.send(pc.localDescription)
+
         elif obj is BYE:
             print("Exiting")
             break
 
 
 time_start = None
-
 
 def current_stamp():
     global time_start
@@ -44,7 +46,10 @@ async def run_offer(pc, signaling):
         while True:
             message = f"ping {current_stamp()}"
             print(f"channel({channel.label}) > {message}")
+
+
             channel.send(message)
+
             await asyncio.sleep(1)
 
     @channel.on("open")
