@@ -10,7 +10,7 @@ async def consume_signaling(pc, signaling):
 
         if isinstance(obj, RTCSessionDescription):
             await pc.setRemoteDescription(obj)
-            print(obj.sdp)
+            print({"sdp: " + obj.sdp})
             if obj.type == "offer":
                 # send answer
                 await pc.setLocalDescription(await pc.createAnswer())
