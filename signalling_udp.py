@@ -12,7 +12,6 @@ async def reception(data, addr, transport):
         transport.sendto("ACK".encode(), SignallingProtocol.members["clientAddress"])
 
 
-
     elif message == 'REGISTER SERVER':
         SignallingProtocol.members["serverAddress"] = addr
         print(f"Server registered at {addr}")
@@ -45,6 +44,10 @@ async def reception(data, addr, transport):
                 transport.sendto(data, SignallingProtocol.members["serverAddress"])
             except:
                 pass
+        elif kind == 'bye':
+            print('Received BYE, shutting down server.')
+            transport.sendto(data, SignallingProtocol.members["serverAddress"])
+            asyncio.get_event_loop().stop()  # Detiene el servidor
 
 
 class SignallingProtocol:
@@ -58,10 +61,6 @@ class SignallingProtocol:
 
     def datagram_received(self, data, addr):
         asyncio.ensure_future(reception(data, addr, self.transport))
-
-
-
-
 
 async def main():
     print("Starting UDP server")

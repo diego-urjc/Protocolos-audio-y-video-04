@@ -67,9 +67,9 @@ async def connect(pc):
     loop = asyncio.get_running_loop()
 
     on_con_lost = loop.create_future()
-    message = "REGISTER SERVER"                                                ###DONDE SE ENVIAN LOS DATOS??
+    message = "REGISTER SERVER"
 
-    transport, protocol = await loop.create_datagram_endpoint(                  ##cambiar message por un nombre más apropiado
+    transport, protocol = await loop.create_datagram_endpoint(
         lambda: UDPSignaling(message, on_con_lost, pc),
         remote_addr=UDPSignaling.address)
 

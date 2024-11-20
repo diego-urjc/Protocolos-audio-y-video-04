@@ -68,9 +68,9 @@ async def connect(pc):
     loop = asyncio.get_running_loop()
 
     on_con_lost = loop.create_future()
-    message = "REGISTER CLIENT"                                                ###DONDE SE ENVIAN LOS DATOS??
+    message = "REGISTER CLIENT"
 
-    transport, protocol = await loop.create_datagram_endpoint(                  ##cambiar message por un nombre más apropiado
+    transport, protocol = await loop.create_datagram_endpoint(
         lambda: UDPSignaling(message, on_con_lost, pc),
         remote_addr=UDPSignaling.address)
 
@@ -119,7 +119,7 @@ async def run_offer(pc, signaling):
     await pc.setLocalDescription(await pc.createOffer())
     await signaling
 
-    ##await consume_signaling(pc, signaling)
+
 
 
 
