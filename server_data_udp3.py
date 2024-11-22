@@ -78,7 +78,7 @@ async def connect_server():
 
     transport, protocol = await loop.create_datagram_endpoint(
         lambda: UDPSignaling(on_con_lost),
-        local_addr=("127.0.0.1", 8887)
+        local_addr=("127.0.0.1", 8800)
     )
     print("Server is running. Awaiting offers...")
 
