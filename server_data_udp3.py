@@ -62,7 +62,7 @@ class UDPSignaling:
                     await self.pc.close()
                     self.pc = None
         except Exception as e:
-            print(f"Error processing offer: {e}")
+            print("Waiting...")
 
     def error_received(self, exc):
         print(f"Error received: {exc}")
