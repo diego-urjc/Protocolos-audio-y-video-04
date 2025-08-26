@@ -1,14 +1,6 @@
-# 04 WebRTC-Intro
+# Objetivos
 
-Repositorio de plantilla para la minipráctica 4 (WebRTC-Intro) de PTAVI.
-
-Recuerda que antes de empezar a trabajar con esta practica deberías realizar un
-fork de este repositorio, con lo que crearás un nuevo repositorio en tu cuenta,
-cuyos contenidos serán una copia de los de este.
-Luego tendrás que clonar ese repositorio para tener una copia local con
-la que podrás trabajar. No olvides luego hacer commits frecuentes, y
-sincronizarlos con el servidor (`git push`) antes de la fecha de entrega
-final de la práctica. Recuerda también que para que pueda ser corregido, el
-repositorio deberá ser público a partir de la fecha de entrega.
-
-[Enunciado de esta práctica](https://gitlab.com/cursomminet/code/-/blob/master/04-webrtc-intro/ejercicios.md).
+Mejorar el conocimiento de  aiortc y sobre todo las fases de establecimiento de la conexión entre pares, y el envío de datos.
+Mejorar el conocimiento del modelo usado por asyncio y las funciones asíncronas (corrutinas) en Python.
+Repasar SDP, usándolo en paquetes UDP
+Comenzar a trabajar con WebRTC
